@@ -20,7 +20,10 @@ LINE = "Facilities finally replaced my squeaky office chair \u2014 the new one s
 
 def main() -> None:
     chars = len(LINE)
-    if not 1 <= chars <= 200 or not LINE.strip():
+    # The gate wants exactly one line: reject an embedded newline if the
+    # joke is ever reworded. The file write below adds the single
+    # trailing newline itself, so the entry text stays newline-free.
+    if not 1 <= chars <= 200 or not LINE.strip() or "\n" in LINE:
         raise SystemExit(f"entry line is {chars} characters; gate needs 1-200")
 
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
